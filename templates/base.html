@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}VectorHunt AI{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.js">
+    <style>
+        {{ css_vars() }}
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .pulse-slow {
+            animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <div class="min-h-screen flex">
+        {% block sidebar %}
+        {{ component('sidebar', items=[
+            {'label': 'Dashboard', 'icon': 'home', 'href': '/', 'active': true},
+            {'label': 'Scans', 'icon': 'search', 'href': '/scans'},
+            {'label': 'Vulnerabilities', 'icon': 'shield-alert', 'href': '/vulnerabilities'},
+            {'label': 'Reports', 'icon': 'file-text', 'href': '/reports'},
+            {'label': 'Settings', 'icon': 'settings', 'href': '/settings'}
+        ]) }}
+        {% endblock %}
+        
+        <div class="flex-1 flex flex-col overflow-hidden">
+            {% block header %}
+            {{ component('header', title='VectorHunt AI', user_name='Security Admin') }}
+            {% endblock %}
+            
+            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-50">
+                <div class="container mx-auto px-6 py-8">
+                    {% block content %}{% endblock %}
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Add interactive behaviors
+        document.addEventListener('DOMContentLoaded', function() {
+            // Fade in animations
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach((el, index) => {
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                }, index * 100);
+            });
+        });
+    </script>
+    
+    {% block scripts %}{% endblock %}
+</body>
+</html>

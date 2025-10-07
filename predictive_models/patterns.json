@@ -1,0 +1,108 @@
+{
+  "buffer_overflow": {
+    "pattern_id": "buffer_overflow",
+    "description": "Buffer overflow vulnerabilities in C/C++ applications",
+    "features": {
+      "language": "c,cpp",
+      "has_buffer_operations": true,
+      "missing_bounds_check": true,
+      "uses_dangerous_functions": true
+    },
+    "confidence": 0.75,
+    "severity": "high",
+    "affected_technologies": [
+      "c",
+      "cpp",
+      "legacy_applications"
+    ],
+    "discovered_date": "2025-10-05T19:19:25.992197",
+    "prediction_accuracy": 0.0,
+    "false_positives": 0,
+    "true_positives": 0
+  },
+  "sql_injection": {
+    "pattern_id": "sql_injection",
+    "description": "SQL injection vulnerabilities in web applications",
+    "features": {
+      "technology": "web",
+      "has_database": true,
+      "uses_dynamic_queries": true,
+      "missing_input_sanitization": true
+    },
+    "confidence": 0.85,
+    "severity": "critical",
+    "affected_technologies": [
+      "php",
+      "java",
+      "python",
+      "nodejs"
+    ],
+    "discovered_date": "2025-10-05T19:19:25.992202",
+    "prediction_accuracy": 0.0,
+    "false_positives": 0,
+    "true_positives": 0
+  },
+  "xss_vulnerability": {
+    "pattern_id": "xss_vulnerability",
+    "description": "Cross-site scripting vulnerabilities",
+    "features": {
+      "technology": "web",
+      "renders_user_input": true,
+      "missing_output_encoding": true,
+      "has_javascript": true
+    },
+    "confidence": 0.8,
+    "severity": "high",
+    "affected_technologies": [
+      "javascript",
+      "php",
+      "java",
+      "python"
+    ],
+    "discovered_date": "2025-10-05T19:19:25.992203",
+    "prediction_accuracy": 0.0,
+    "false_positives": 0,
+    "true_positives": 0
+  },
+  "weak_crypto": {
+    "pattern_id": "weak_crypto",
+    "description": "Weak cryptographic implementations",
+    "features": {
+      "uses_crypto": true,
+      "weak_algorithms": true,
+      "hardcoded_keys": true,
+      "missing_key_rotation": true
+    },
+    "confidence": 0.7,
+    "severity": "medium",
+    "affected_technologies": [
+      "all"
+    ],
+    "discovered_date": "2025-10-05T19:19:25.992203",
+    "prediction_accuracy": 0.0,
+    "false_positives": 0,
+    "true_positives": 0
+  },
+  "deserialization": {
+    "pattern_id": "deserialization",
+    "description": "Insecure deserialization vulnerabilities",
+    "features": {
+      "language": "java,python,php",
+      "uses_serialization": true,
+      "missing_validation": true,
+      "trusted_input": false
+    },
+    "confidence": 0.65,
+    "severity": "high",
+    "affected_technologies": [
+      "java",
+      "python",
+      "php",
+      ".net"
+    ],
+    "discovered_date": "2025-10-05T19:19:25.992204",
+    "prediction_accuracy": 0.0,
+    "false_positives": 0,
+    "true_positives": 0
+  }
+}

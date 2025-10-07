@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - VectorHunt AI{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">Security Dashboard</h1>
+        <p class="mt-2 text-gray-600">Monitor your security posture and recent activities</p>
+    </div>
+    
+    {{ component('dashboard', stats=[
+        {'label': 'Active Scans', 'value': '3', 'icon': 'activity'},
+        {'label': 'Vulnerabilities Found', 'value': '127', 'icon': 'shield-alert'},
+        {'label': 'Critical Issues', 'value': '8', 'icon': 'alert-triangle'},
+        {'label': 'Scan Coverage', 'value': '94%', 'icon': 'target'}
+    ]) }}
+</div>
+{% endblock %}

@@ -1,0 +1,69 @@
+# VectorHunt AI - Optional Dependencies
+# Install these for enhanced features
+
+# Advanced Data Processing (may fail on some systems)
+pandas==2.0.3
+numpy==1.24.4
+
+# Machine Learning and Statistics (for Decision Engine)
+scikit-learn==1.3.0
+scipy==1.11.3
+
+# Vector Database (optional)
+chromadb==0.4.15
+sentence-transformers==2.2.2
+
+# Real-time Streaming (optional)
+websockets==12.0
+flask-socketio==5.3.6
+python-socketio==5.10.0
+
+# Distributed Computing (optional)
+celery==5.3.4
+redis==5.0.1
+kombu==5.3.4
+
+# MCP Integration (optional)
+mcp==0.3.0
+
+# Kubernetes Integration (optional)
+kubernetes==28.1.0
+
+# Additional AI Providers (optional)
+google-generativeai==0.3.2
+
+# Cloud Provider SDKs (optional)
+boto3==1.34.0
+azure-identity==1.15.0
+google-cloud-core==2.3.3
+
+# Container Security (optional)
+docker==6.1.3
+
+# Network Tools (optional)
+scapy==2.5.0
+netaddr==0.9.0
+
+# Report Generation (optional)
+reportlab==4.0.7
+matplotlib==3.7.2
+
+# API Documentation (optional)
+flask-restx==1.2.0
+flasgger==0.9.7.1
+
+# Image Processing (optional)
+Pillow==10.1.0
+
+# Message Queue (optional)
+kombu==5.3.4
+
+# Metrics and Telemetry (optional)
+statsd==4.0.1
+prometheus-client==0.19.0
+
+# Enhanced Terminal Output (optional)
+rich==13.7.1
+
+# External API Integrations (optional)
+aiohttp==3.9.1

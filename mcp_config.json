@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "vectorhunt-ai": {
+      "command": "python",
+      "args": ["start_mcp.py"],
+      "env": {
+        "VECTORHUNT_SERVER_URL": "http://localhost:8080",
+        "VECTORHUNT_WEBSOCKET_URL": "ws://localhost:8081",
+        "LOCAL_LLAMA_URL": "http://10.71.61.180:11434",
+        "LOCAL_LLAMA_MODEL": "mistral:latest"
+      }
+    }
+  }
+}

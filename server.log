@@ -1,0 +1,2 @@
+ChromaDB not available - using fallback storage
+Kubernetes not available: No module named 'kubernetes'

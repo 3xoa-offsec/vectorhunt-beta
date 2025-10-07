@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Scan Results - VectorHunt AI{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">Scan Results</h1>
+        <p class="mt-2 text-gray-600">Detailed vulnerability scan results and findings</p>
+    </div>
+    
+    <div class="space-y-6">
+        {% for scan in scans %}
+        <div class="bg-white shadow rounded-lg">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-medium text-gray-900">{{ scan.target }}</h3>
+                    <span class="text-sm text-gray-500">{{ scan.timestamp }}</span>
+                </div>
+            </div>
+            <div class="px-6 py-4">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-red-600">{{ scan.critical }}</div>
+                        <div class="text-sm text-gray-500">Critical</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-orange-600">{{ scan.high }}</div>
+                        <div class="text-sm text-gray-500">High</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-yellow-600">{{ scan.medium }}</div>
+                        <div class="text-sm text-gray-500">Medium</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-green-600">{{ scan.low }}</div>
+                        <div class="text-sm text-gray-500">Low</div>
+                    </div>
+                </div>
+                
+                {% if scan.vulnerabilities %}
+                <div class="mt-4">
+                    <h4 class="text-md font-medium text-gray-900 mb-2">Top Vulnerabilities</h4>
+                    <div class="space-y-2">
+                        {% for vuln in scan.vulnerabilities[:5] %}
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-md">
+                            <div class="flex-1">
+                                <div class="text-sm font-medium text-gray-900">{{ vuln.name }}</div>
+                                <div class="text-sm text-gray-500">{{ vuln.description[:100] }}...</div>
+                            </div>
+                            <div class="ml-4">
+                                {{ vuln.severity | severity }}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Security Report - VectorHunt AI{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">Security Assessment Report</h1>
+        <p class="mt-2 text-gray-600">Comprehensive security analysis and recommendations</p>
+    </div>
+    
+    <div class="bg-white shadow rounded-lg mb-6">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-xl font-semibold text-gray-900">Executive Summary</h2>
+        </div>
+        <div class="px-6 py-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                <div class="text-center p-4 bg-red-50 rounded-lg">
+                    <div class="text-3xl font-bold text-red-600">{{ report.critical_count }}</div>
+                    <div class="text-sm text-gray-600">Critical</div>
+                </div>
+                <div class="text-center p-4 bg-orange-50 rounded-lg">
+                    <div class="text-3xl font-bold text-orange-600">{{ report.high_count }}</div>
+                    <div class="text-sm text-gray-600">High</div>
+                </div>
+                <div class="text-center p-4 bg-yellow-50 rounded-lg">
+                    <div class="text-3xl font-bold text-yellow-600">{{ report.medium_count }}</div>
+                    <div class="text-sm text-gray-600">Medium</div>
+                </div>
+                <div class="text-center p-4 bg-green-50 rounded-lg">
+                    <div class="text-3xl font-bold text-green-600">{{ report.low_count }}</div>
+                    <div class="text-sm text-gray-600">Low</div>
+                </div>
+            </div>
+            
+            <div class="prose max-w-none">
+                <p>{{ report.executive_summary }}</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="space-y-6">
+        {% for section in report.sections %}
+        {{ component('card', title=section.title, content=section.content) }}
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

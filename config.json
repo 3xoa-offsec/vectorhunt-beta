@@ -1,0 +1,21 @@
+{
+  "ai": {
+    "openai_api_key": "sk-dummy-key-for-testing",
+    "model_name": "gpt-4",
+    "max_tokens": 4096,
+    "temperature": 0.1
+  },
+  "security": {
+    "encryption_key": "test_key_12345",
+    "api_key_length": 32,
+    "session_timeout": 3600
+  },
+  "database": {
+    "db_type": "sqlite",
+    "path": "vectorhunt.db"
+  },
+  "scan": {
+    "max_concurrent_scans": 5,
+    "scan_timeout": 3600
+  }
+}
